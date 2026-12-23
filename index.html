@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StackGuard Release Gate — Cross-Origin Open Agentic Peer Demo</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <div>
+          <h1>StackGuard Release Gate</h1>
+          <p class="subtitle">Cross-origin CI/CD Go/No-Go gate powered by <a id="partner-link" href="https://uphcu.github.io/leastpriv-desk/">LeastPriv Desk</a></p>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="#gate">Release Gate</a>
+        <a href="#interop">Cross-Origin Flow</a>
+        <a href="#assistant" class="nav-cta">Ask Release Gate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill-row">
+          <span class="pill pill-emerald">Independent Origin Consumer</span>
+          <span class="pill pill-slate">Consent-Gated Peer Call</span>
+          <span class="pill pill-amber">Open Agentic Web MVP 0.3</span>
+        </div>
+        <h2>Block risky deploys before they ship — via verified peer agents.</h2>
+        <p id="hero-summary">
+          StackGuard Release Gate evaluates CI, rollback, and backup readiness locally, then asks the independent
+          LeastPriv Desk agent network across origins (only after you approve the consent card) to audit IAM,
+          Docker, or firewall configs before permitting a signed GO decision.
+        </p>
+      </div>
+      <div class="score-cards">
+        <div class="metric-card">
+          <span class="metric-label">Gate Status</span>
+          <strong id="metric-gate-status" class="metric-value metric-block">BLOCKED</strong>
+          <span id="metric-blockers" class="metric-sub">1 blocker(s)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Peer Risk</span>
+          <strong id="metric-peer-score" class="metric-value">Pending</strong>
+          <span id="metric-peer-crit" class="metric-sub">Ask LeastPriv Desk</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Signed Records</span>
+          <strong id="metric-decisions" class="metric-value">0</strong>
+          <span class="metric-sub">SHA-256 locked</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gate" class="workbench">
+      <div class="panel">
+        <h3>1. Select Release Candidate</h3>
+        <p class="muted">Each candidate carries an export config that must be audited by LeastPriv Desk.</p>
+
+        <div class="cand-list">
+          <button type="button" id="cand-payments-api-v2.4" class="cand-btn active">
+            <strong>payments-api v2.4.0</strong>
+            <span>IAM deploy role · prod</span>
+          </button>
+          <button type="button" id="cand-oci-analytics-node" class="cand-btn">
+            <strong>oci-analytics-node v1.9.2</strong>
+            <span>Docker Compose · prod</span>
+          </button>
+          <button type="button" id="cand-hardened-edge-proxy" class="cand-btn">
+            <strong>hardened-edge-proxy v3.1.0</strong>
+            <span>Firewall JSON · prod</span>
+          </button>
+        </div>
+
+        <div class="detail-head">
+          <h4 id="selected-title">payments-api v2.4.0</h4>
+          <span id="selected-domain" class="domain-badge">IAM</span>
+        </div>
+        <p id="selected-summary" class="muted"></p>
+        <pre id="selected-snippet" class="code-box"></pre>
+
+        <div class="peer-preview-box">
+          <div class="preview-head">
+            <strong>Consent-Card Payload Preview (No Secrets / No PII)</strong>
+            <span id="peer-query-length" class="badge-emerald">0/140 chars</span>
+          </div>
+          <p id="peer-query-preview" class="preview-text"></p>
+          <p class="muted">Partner network: <code>https://uphcu.github.io/leastpriv-desk/leastpriv_desk</code></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>2. Readiness Checks &amp; Peer Clearance</h3>
+        <p class="muted">Policy: <code>GO</code> requires all checks passing, risk &le; 25/100, and 0 CRITICAL findings.</p>
+        <ul id="gate-checklist" class="gate-list"></ul>
+
+        <div id="blockers-box" class="blockers-box" hidden>
+          <strong>Release Blockers</strong>
+          <ul id="blockers-list"></ul>
+        </div>
+
+        <form id="clearance-form" class="sub-box" novalidate>
+          <h4>Record Peer Audit Clearance (Manual or via Assistant)</h4>
+          <div class="form-grid-3">
+            <label for="clearance-score">
+              <span>Risk score (0-100)</span>
+              <input id="clearance-score" type="number" min="0" max="100" value="0">
+            </label>
+            <label for="clearance-crit">
+              <span>Critical count</span>
+              <input id="clearance-crit" type="number" min="0" max="50" value="0">
+            </label>
+            <label for="clearance-summary">
+              <span>Audit summary</span>
+              <input id="clearance-summary" type="text" maxlength="280" placeholder="e.g. Verified clean on LeastPriv Desk">
+            </label>
+          </div>
+          <p id="clearance-error" class="inline-error" role="alert" hidden></p>
+          <button type="submit" class="btn-secondary">Save Clearance Result</button>
+        </form>
+
+        <form id="decision-form" class="decision-box" novalidate>
+          <h4>3. Record Release Decision (Irreversible)</h4>
+          <p class="muted">Locks a SHA-256 signed GO / HOLD / NO-GO record. Refuses <code>GO</code> while blockers remain.</p>
+          <div class="form-grid-2">
+            <label for="decision-select">
+              <span>Decision</span>
+              <select id="decision-select">
+                <option value="HOLD">HOLD</option>
+                <option value="NO-GO">NO-GO</option>
+                <option value="GO">GO</option>
+              </select>
+            </label>
+            <label for="decision-approver">
+              <span>Approver</span>
+              <input id="decision-approver" type="text" maxlength="64" placeholder="e.g. Haechan">
+            </label>
+          </div>
+          <label for="decision-rationale" class="full-field">
+            <span>Rationale</span>
+            <input id="decision-rationale" type="text" maxlength="240" placeholder="e.g. Blocked until IAM wildcard is scoped">
+          </label>
+          <p id="decision-error" class="inline-error" role="alert" hidden></p>
+          <div class="decision-actions">
+            <button type="submit" class="btn-primary">Sign Release Decision</button>
+            <span id="gate-version-badge" class="muted">Gate v0</span>
+          </div>
+        </form>
+
+        <div class="decisions-panel">
+          <h4>Signed Decision Log (<span id="decision-count">0</span>)</h4>
+          <ul id="decisions-list" class="decisions-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="interop" class="facts-grid">
+      <div class="fact-card">
+        <h3>Why Two Separate Origins?</h3>
+        <p>
+          StackGuard Release Gate owns release readiness and sign-off policy. LeastPriv Desk owns deterministic
+          IAM/Docker/Firewall auditing. When asked for a security audit, the browser pauses and shows a consent card
+          before fetching LeastPriv Desk's manifest, network, and read-only action bridge across origins.
+        </p>
+      </div>
+      <div class="fact-card">
+        <h3>What This Site Does Not Do</h3>
+        <p id="fact-unsupported">
+          This site does not trigger live GitHub Actions, ArgoCD, Terraform, or Kubernetes deployments, does not fetch
+          private production repositories, and never sends personal details or API keys to partner sites.
+        </p>
+      </div>
+      <div class="fact-card">
+        <h3>Data &amp; Peer Policy</h3>
+        <p>
+          Your messages and the data read by the assistant go to the LLM provider you select. Peer calls go only to
+          <code>https://uphcu.github.io</code> (<code>peer_policy: closed</code>) after you approve the consent card.
+          We also share a public read-only <code>get_gate_catalog</code> rubric via our action bridge.
+        </p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask StackGuard Release Gate</h2>
+      <p>Check readiness blockers, consult LeastPriv Desk across origins after consenting, record audit clearance, and sign a GO / HOLD / NO-GO release decision.</p>
+      <p class="assistant-note">Your messages and page data go to the LLM provider you choose below. Contacting LeastPriv Desk always asks for your consent first, and signing a release decision asks you to confirm.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the release gate above directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>StackGuard Release Gate · Companion Site for LeastPriv Desk</span>
+      <span>Public files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="stackguard_gate.network.json">stackguard_gate.network.json</a> · <a href="links.json">links.json</a></span>
+    </div>
+  </footer>
+</body>
+</html>

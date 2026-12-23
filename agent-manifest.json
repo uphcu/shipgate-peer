@@ -1,0 +1,85 @@
+{
+  "brand": "StackGuard Release Gate Assistant",
+  "networks": [
+    {
+      "name": "stackguard_gate",
+      "front_man": "release_gate_advisor",
+      "hocon": "./stackguard_gate.network.json",
+      "description": "Evaluate CI, rollback, and backup readiness for release candidates, consult LeastPriv Desk across origins for independent IAM/Docker/Firewall audits, and sign GO/HOLD/NO-GO release decisions.",
+      "tags": [
+        "agentified-website",
+        "release-engineering",
+        "devsecops",
+        "cross-origin-peer"
+      ],
+      "sample_queries": [
+        "What is blocking payments-api-v2.4 from a GO release right now?",
+        "Ask LeastPriv Desk to audit the IAM risks of the selected release candidate.",
+        "Switch to hardened-edge-proxy and check its readiness gates.",
+        "Record a HOLD decision for payments-api-v2.4 by approver Haechan with rationale pending IAM fix.",
+        "Can you trigger my live GitHub Actions deploy and merge my PR automatically?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://uphcu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "stackguard_gate",
+    "front_man": "release_gate_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#047857"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "stackguard_gate",
+        "front_man": "release_gate_advisor",
+        "aliases": [
+          "stackguard_gate",
+          "release_gate_advisor"
+        ],
+        "url": "stackguard_gate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_release_state",
+      "get_gate_catalog",
+      "select_candidate",
+      "record_security_clearance",
+      "record_release_decision"
+    ]
+  }
+}

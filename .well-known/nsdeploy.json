@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "stackguard_gate",
+      "front_man": "release_gate_advisor",
+      "aliases": [
+        "stackguard_gate",
+        "release_gate_advisor"
+      ],
+      "url": "stackguard_gate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
