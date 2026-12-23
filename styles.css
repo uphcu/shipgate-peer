@@ -73,7 +73,7 @@ body {
 
 .peer-preview-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; }
 .preview-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; }
-.badge-emerald { background: #065f46; color: #ffffff; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.badge-emerald { background: #065f46; color: #ffffff; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
 .preview-text { margin: 8px 0 4px; font-family: var(--mono); font-size: 0.8rem; color: #78350f; }
 
 .gate-list { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 6px; }
@@ -86,7 +86,7 @@ body {
 
 .sub-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--surface-alt); border: 1px solid #cbd5e1; }
 .decision-box { margin-top: 14px; padding: 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #6ee7b7; }
-.form-grid-3 { display: grid; grid-template-columns: 110px 110px 1fr; gap: 8px; margin: 8px 0; }
+.form-grid-3 { display: grid; grid-template-columns: 132px 104px 1fr; gap: 8px; margin: 8px 0; align-items: end; }
 .form-grid-2 { display: grid; grid-template-columns: 140px 1fr; gap: 10px; margin: 8px 0; }
 .full-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; }
