@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+_headers
+tests
+README.md
+LICENSE
+shipgate_desk.hocon
