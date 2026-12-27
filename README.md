@@ -1,4 +1,4 @@
-# StackGuard Release Gate
+# ShipGate Desk
 
 **Companion Open Agentic Website** demonstrating true **cross-origin, consent-gated multi-agent interoperability** with **[LeastPriv Desk](https://uphcu.github.io/leastpriv-desk/)**.
 
@@ -14,13 +14,13 @@
 - **Consent card:** Before fetching LeastPriv Desk's manifest, network, or action bridge, the browser pauses and displays a consent card naming **LeastPriv Desk**, its host (`uphcu.github.io`), and the first 140 characters of the request. Selecting **Always allow** skips the card for `uphcu.github.io` until the page is reloaded.
 - **Request contents:** Short sanitized config summaries (< 140 chars) with no personal data, emails, API keys, or approver names. The assistant is instructed never to include sensitive values, though the runtime does not filter the request, so always review the consent card before clicking Allow.
 - **Execution & cost:** LeastPriv Desk's network runs inside the visitor's browser on the visitor's LLM key, using only the stateless read-only actions shared by its bridge (`audit_snippet`, `lookup_rule`). A peer call costs more than the card's request-only token estimate.
-- **Hosting requirement:** Deploy this companion site on a **different origin** from `uphcu.github.io` (for example Cloudflare Pages `https://stackguard-peer.pages.dev/` or Netlify) so browsers enforce real cross-origin CORS and display the consent card.
+- **Hosting requirement:** Deploy this companion site on a **different origin** from `uphcu.github.io` (for example Cloudflare Pages `https://shipgate-peer.pages.dev/` or Netlify) so browsers enforce real cross-origin CORS and display the consent card.
 
 ## Run Locally (Cross-Origin Check)
 From `/home/ubuntu/things/20261223_open_agentic_web/`:
 
 ```bash
-node ref-agentic-web/skills/agentify-website/scripts/serve_site.mjs stackguard-peer --port 8081 --open-as localhost
+node ref-agentic-web/skills/agentify-website/scripts/serve_site.mjs shipgate-peer --port 8081 --open-as localhost
 ```
 
 Open `http://localhost:8081/`. *(Using `localhost` keeps it cross-origin relative to `127.0.0.1` local checks.)* When finished testing with an API key, select **Delete setup** under **Advanced settings (optional)** and close the tab.
@@ -28,13 +28,13 @@ Open `http://localhost:8081/`. *(Using `localhost` keeps it cross-origin relativ
 ## Verify
 ```bash
 node ref-agentic-web/skills/agentify-website/scripts/build_network.mjs \
-  stackguard-peer/stackguard_gate.hocon \
-  --manifest stackguard-peer/agent-manifest.json --check
+  shipgate-peer/shipgate_desk.hocon \
+  --manifest shipgate-peer/agent-manifest.json --check
 
-node --test "stackguard-peer/tests/*.test.mjs"
+node --test "shipgate-peer/tests/*.test.mjs"
 
 node ref-agentic-web/conformance/check_site.mjs http://localhost:8081/ --local-site
 ```
 
 ## Static Hosting Headers
-`_headers` sets `Access-Control-Allow-Origin: *` on `agent-manifest.json`, `stackguard_gate.network.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, and `.well-known/nsdeploy-agent.json`, plus the strict CSP on `runtime/sandbox-worker.js`.
+`_headers` sets `Access-Control-Allow-Origin: *` on `agent-manifest.json`, `shipgate_desk.network.json`, `links.json`, `agent-mcp.json`, `.well-known/nsdeploy.json`, and `.well-known/nsdeploy-agent.json`, plus the strict CSP on `runtime/sandbox-worker.js`.

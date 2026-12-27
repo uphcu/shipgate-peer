@@ -1,4 +1,4 @@
-// Local website actions for StackGuard Release Gate.
+// Local website actions for ShipGate Desk.
 // Imports ./js/app.js by the exact same URL as index.html.
 
 import { App } from "./js/app.js";
@@ -29,7 +29,7 @@ class SiteActions {
   static getGateCatalogAction() {
     return {
       name: "get_gate_catalog",
-      description: "Read StackGuard Release Gate's public readiness rubric and the list of release candidates. Changes nothing on the page.",
+      description: "Read ShipGate Desk's public readiness rubric and the list of release candidates. Changes nothing on the page.",
       effect: "read",
       inputSchema: {
         type: "object",

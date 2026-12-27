@@ -1,4 +1,4 @@
-// Stateless read-only action shared by StackGuard Release Gate with peer agent sites.
+// Stateless read-only action shared by ShipGate Desk with peer agent sites.
 // Returns only the public readiness rubric and candidate list (zero visitor data).
 
 import { ReleaseCatalog } from "../js/release-data.js";
@@ -9,7 +9,7 @@ class BridgeActions {
   static registerActions(actions) {
     actions.register({
       name: "get_gate_catalog",
-      description: "Read StackGuard Release Gate's public GO/HOLD/NO-GO readiness rubric and list of demo release candidates.",
+      description: "Read ShipGate Desk's public GO/HOLD/NO-GO readiness rubric and list of demo release candidates.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,

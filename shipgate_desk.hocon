@@ -1,4 +1,4 @@
-# StackGuard Release Gate assistant. Source of truth for stackguard_gate.network.json.
+# ShipGate Desk assistant. Source of truth for shipgate_desk.network.json.
 # Calls LeastPriv Desk across origins (https://uphcu.github.io/leastpriv-desk/leastpriv_desk)
 # only after the visitor approves the consent card.
 {
@@ -29,7 +29,7 @@
 
     "commondefs": {
         "replacement_strings": {
-            "site_name": "StackGuard Release Gate",
+            "site_name": "ShipGate Desk",
 
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.

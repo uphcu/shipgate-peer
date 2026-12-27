@@ -1,10 +1,10 @@
 {
-  "brand": "StackGuard Release Gate Assistant",
+  "brand": "ShipGate Desk Assistant",
   "networks": [
     {
-      "name": "stackguard_gate",
+      "name": "shipgate_desk",
       "front_man": "release_gate_advisor",
-      "hocon": "./stackguard_gate.network.json",
+      "hocon": "./shipgate_desk.network.json",
       "description": "Evaluate CI, rollback, and backup readiness for release candidates, consult LeastPriv Desk across origins for independent IAM/Docker/Firewall audits, and sign GO/HOLD/NO-GO release decisions.",
       "tags": [
         "agentified-website",
@@ -36,7 +36,7 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "stackguard_gate",
+    "network": "shipgate_desk",
     "front_man": "release_gate_advisor",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
@@ -48,13 +48,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "stackguard_gate",
+        "network": "shipgate_desk",
         "front_man": "release_gate_advisor",
         "aliases": [
-          "stackguard_gate",
+          "shipgate_desk",
           "release_gate_advisor"
         ],
-        "url": "stackguard_gate"
+        "url": "shipgate_desk"
       }
     ],
     "imports": [],

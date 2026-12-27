@@ -1,4 +1,4 @@
-// StackGuard Release Gate page controller.
+// ShipGate Desk page controller.
 // Exports App.page so manual UI and site-actions.js share one state and validation layer.
 
 import { ReleaseCatalog } from "./release-data.js";

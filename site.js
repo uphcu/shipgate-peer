@@ -1,4 +1,4 @@
-// Mounts the Open Agentic Web browser runtime in StackGuard Release Gate.
+// Mounts the Open Agentic Web browser runtime in ShipGate Desk.
 
 import { App } from "./js/app.js";
 

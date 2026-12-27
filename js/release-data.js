@@ -1,4 +1,4 @@
-// Public release-readiness rubric and demo release candidates for StackGuard Release Gate.
+// Public release-readiness rubric and demo release candidates for ShipGate Desk.
 // Zero DOM dependencies so bridge/bridge-actions.js can safely share the rubric with peers.
 
 export const GATE_RUBRIC = {

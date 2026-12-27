@@ -1,6 +1,6 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "stackguard_gate",
+  "network": "shipgate_desk",
   "front_man": "release_gate_advisor",
   "available": false,
   "reason": "This is a static bundle; a public MCP facade requires an application host."

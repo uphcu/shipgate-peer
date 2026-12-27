@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "stackguard_gate",
+      "network": "shipgate_desk",
       "front_man": "release_gate_advisor",
       "aliases": [
-        "stackguard_gate",
+        "shipgate_desk",
         "release_gate_advisor"
       ],
-      "url": "stackguard_gate"
+      "url": "shipgate_desk"
     }
   ],
   "imports": [],

@@ -1,4 +1,4 @@
-// Versioned state store for StackGuard Release Gate.
+// Versioned state store for ShipGate Desk.
 // Tracks selected release candidate, cross-origin security clearance recorded from
 // LeastPriv Desk, readiness policy checks, and SHA-256 signed GO/HOLD/NO-GO records.
 
@@ -208,7 +208,7 @@ export class ReleaseStore {
     if (!check.ok) return check;
 
     const decidedAt = new Date().toISOString();
-    const decisionId = `SG-${String(this.decisions.length + 1).padStart(4, "0")}`;
+    const decisionId = `SHP-${String(this.decisions.length + 1).padStart(4, "0")}`;
     const payload = JSON.stringify({
       decisionId,
       candidateId: check.candidateId,
