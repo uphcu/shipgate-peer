@@ -2,6 +2,9 @@
 
 **Companion Open Agentic Website** demonstrating true **cross-origin, consent-gated multi-agent interoperability** with **[LeastPriv Desk](https://uphcu.github.io/leastpriv-desk/)**.
 
+- **Live URL (Cloudflare Workers Static Assets):** https://shipgate-peer.a45687974.workers.dev/
+- **Network URL:** `https://shipgate-peer.a45687974.workers.dev/shipgate_desk`
+
 ## What It Does
 - Evaluates local release readiness gates (`CI`, `rollback`, `backup`, and `peerAuditCleared`) for 3 realistic production release candidates (`payments-api-v2.4`, `oci-analytics-node`, `hardened-edge-proxy`).
 - Enforces an irreversible **GO / HOLD / NO-GO** sign-off policy (`record_release_decision`) with explicit browser confirmation, `expectedVersion` staleness guard, and SHA-256 signed records.

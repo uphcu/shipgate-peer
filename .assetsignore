@@ -3,6 +3,7 @@
 .gitignore
 .nojekyll
 .assetsignore
+.wrangler
 wrangler.jsonc
 _headers
 tests
